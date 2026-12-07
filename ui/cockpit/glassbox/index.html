@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glassbox</title>
+  <link rel="stylesheet" href="glassbox.css">
+  <!-- provided by Cockpit; the page shell expects it -->
+  <script src="../base1/cockpit.js"></script>
+</head>
+<body>
+  <!-- FAIL-1: filled by main.js if the interface itself breaks -->
+  <div id="crash" role="alert"></div>
+  <div id="app">
+    <p>Loading glassbox. If this text stays, the page did not start: reload it, and if that does not help, reinstall the glassbox Cockpit package.</p>
+  </div>
+  <noscript><p>glassbox needs JavaScript. Allow it for this page, then reload.</p></noscript>
+  <script src="safe-dom.js"></script>
+  <script src="text.js"></script>
+  <script src="client.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="sample-client.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

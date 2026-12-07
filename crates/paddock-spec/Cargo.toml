@@ -1,0 +1,11 @@
+[package]
+name = "paddock-spec"
+description = "Run spec type, file format and diff; later recorder and verify"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# YAML event parser for the run spec (DESIGN §9), the same crate and version as
+# paddock-spec-export. See docs/STATUS.md Decisions (ARCH-1).
+yaml-rust2 = { version = "0.13", default-features = false }

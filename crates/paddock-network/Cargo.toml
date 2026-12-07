@@ -1,0 +1,15 @@
+[package]
+name = "paddock-network"
+description = "Project network: bridge, DNS, nftables policy, egress, ingress"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Dependencies are recorded in docs/STATUS.md -> Decisions (ARCH-1).
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+paddock-api = { path = "../paddock-api" }
+# Landlock for `glassbox-dns` (STATUS Decisions 2026-12-01).
+paddock-isolation-ns = { path = "../paddock-isolation-ns" }

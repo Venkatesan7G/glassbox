@@ -1,0 +1,21 @@
+[package]
+name = "paddock-core"
+description = "Supervisor, policy engine, event bus and SQLite store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc.workspace = true
+paddock-api = { path = "../paddock-api" }
+paddock-isolation-ns = { path = "../paddock-isolation-ns" }
+# The project file parser (phase 2 design §4.1); brings yaml-rust2, already
+# approved for paddock-spec (STATUS Decisions 2026-11-29).
+paddock-spec = { path = "../paddock-spec" }
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[[bin]]
+name = "glassboxd"
+path = "src/main.rs"

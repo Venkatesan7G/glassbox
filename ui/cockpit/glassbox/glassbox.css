@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --line: #c8c8c8;
+  --caution: #b26a00;
+  --danger: #c9190b;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font: 15px/1.45 system-ui, sans-serif;
+  background: Canvas;
+  color: CanvasText;
+}
+
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+h3 { font-size: 1rem; }
+
+nav a { margin-right: 1rem; }
+nav a[aria-current] { font-weight: 700; }
+
+/* nothing here hides content: warnings and badges are always shown */
+.sample {
+  border: 2px dashed var(--caution);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.warning {
+  border-left: 5px solid var(--caution);
+  padding: 0.25rem 0.75rem;
+  margin: 0.5rem 0;
+}
+.warning.danger { border-left-color: var(--danger); }
+.warning p { margin: 0.15rem 0; }
+#crash:not(:empty) {
+  border: 2px solid var(--danger);
+  padding: 0.5rem 0.75rem;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0 0.6rem;
+  margin: 0 0.25rem 0.15rem 0;
+  font-size: 0.85rem;
+}
+.badge.caution { border: 2px solid var(--caution); }
+.badge.danger { border: 2px solid var(--danger); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.75rem 0.35rem 0;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+td, p, li, dd, h1, h3 { overflow-wrap: anywhere; }
+
+ul { list-style: none; padding: 0; }
+.request {
+  border: 1px solid var(--line);
+  padding: 0 0.75rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+button { margin: 0.25rem 0.5rem 0.25rem 0; }
+.empty { opacity: 0.75; }

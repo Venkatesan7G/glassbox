@@ -1,0 +1,32 @@
+# Validates the reverse proxy file the network module proposes, installs it and
+# reloads Caddy (phase 2 design §6; L10, H2). Started by the path unit next to
+# it. Not yet run under systemd: see docs/STATUS.md.
+[Unit]
+Description=glassbox: install the reverse proxy's host names and reload Caddy
+Documentation=file:/usr/share/doc/glassbox
+
+[Service]
+Type=oneshot
+# Root, because Caddy's admin socket belongs to Caddy's user; nothing else is
+# changed: the installed fragment (a root-only folder) and the result file.
+ExecStart=/usr/bin/glassbox-proxy-reload
+RuntimeDirectory=glassbox/proxy
+RuntimeDirectoryPreserve=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_DAC_OVERRIDE
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+ReadWritePaths=/var/lib/glassbox/proxy-installed /run/glassbox/proxy
+# Caddy needs a place for its own state when it only validates.
+Environment=XDG_CONFIG_HOME=/run/glassbox/proxy XDG_DATA_HOME=/run/glassbox/proxy

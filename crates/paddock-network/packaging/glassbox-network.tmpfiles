@@ -1,0 +1,5 @@
+# The folder the module writes its proposals to (design §6).
+d /var/lib/glassbox/proxy 0755 glassbox-net glassbox-net -
+# What Caddy imports: root's, closed to every other user (L10, FAIL-2). The module
+# must never be able to write here; the reload program refuses a folder that is not.
+d /var/lib/glassbox/proxy-installed 0755 root root -

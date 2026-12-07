@@ -1,0 +1,21 @@
+# The glassbox core daemon. Packaging installs this file; glassbox never
+# updates itself (REL-5).
+[Unit]
+Description=glassbox core service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/glassbox/glassboxd
+Restart=on-failure
+RestartSec=1
+# Stopping or restarting the service ends only the daemon: boxes and their
+# monitors keep running (REL-1).
+KillMode=process
+# The service manages the resource groups below its own; the daemon itself
+# lives in the "core" subgroup.
+Delegate=cpu memory pids
+DelegateSubgroup=core
+TasksMax=infinity
+
+[Install]
+WantedBy=multi-user.target

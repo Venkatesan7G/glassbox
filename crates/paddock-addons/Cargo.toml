@@ -1,0 +1,8 @@
+[package]
+name = "paddock-addons"
+description = "Add-ons: health, logs UI, secrets, cron"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

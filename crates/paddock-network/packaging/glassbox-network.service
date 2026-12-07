@@ -1,0 +1,44 @@
+# The network module (DESIGN §8, PLG-1, PLG-6; phase 2 design §1.1).
+# Not yet run under systemd: see docs/STATUS.md, phase 2 slice 1b.
+[Unit]
+Description=glassbox network module
+Documentation=file:/usr/share/doc/glassbox
+After=glassboxd.service
+Wants=glassboxd.service
+
+[Service]
+# Caddy's traffic to the boxes is let through only for the user it runs as (NET-6, I9).
+# Its number differs per machine, so the user is looked up by name: `caddy`, or
+# GLASSBOX_PROXY_USER from /etc/glassbox/network.env. Without that user the flag is
+# left out, no way in is opened, and Status says "proxy user" (FAIL-2, FAIL-3).
+EnvironmentFile=-/etc/glassbox/network.env
+ExecStart=/bin/sh -c 'u=$$(id -u "$${GLASSBOX_PROXY_USER:-caddy}" 2>/dev/null) && set -- --proxy-uid "$$u" || set --; exec /usr/bin/glassbox-network --ingress-file /var/lib/glassbox/proxy/proposed.caddy --proxy-result /run/glassbox/proxy/result "$$@"'
+User=glassbox-net
+Group=glassbox-net
+# CAP_NET_ADMIN and nothing else; the core refuses the module otherwise.
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+# The module's proposal only; the installed fragment is root's and not writable here.
+ReadWritePaths=-/var/lib/glassbox/proxy
+Restart=always
+RestartSec=1
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

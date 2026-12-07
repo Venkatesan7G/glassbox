@@ -1,0 +1,9 @@
+[package]
+name = "rust-image-indexer"
+version = "0.1.0"
+edition = "2021"
+
+# standalone: not part of the glassbox workspace
+[workspace]
+
+[dependencies]

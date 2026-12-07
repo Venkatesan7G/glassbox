@@ -1,0 +1,18 @@
+[package]
+name = "paddock-cli"
+description = "The glassbox command line client"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc.workspace = true
+paddock-api = { path = "../paddock-api" }
+paddock-check = { path = "../paddock-check" }
+# `grant` edits glassbox.yaml with the project file's own parser (phase 2
+# design §4.3); internal crate, yaml-rust2 already approved for it.
+paddock-spec = { path = "../paddock-spec" }
+
+[[bin]]
+name = "glassbox"
+path = "src/main.rs"

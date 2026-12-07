@@ -1,0 +1,12 @@
+# Starts the reload when the network module proposes a new proxy file.
+[Unit]
+Description=glassbox: watch the reverse proxy proposal
+
+[Path]
+PathChanged=/var/lib/glassbox/proxy/proposed.caddy
+# the list of assigned names, written by the core (a name assigned later is let in)
+PathChanged=/var/lib/glassbox/ingress-hosts
+Unit=glassbox-proxy-reload.service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,32 @@
+# Workspace layout follows CLAUDE.md "Ownership". Language decision: docs/STATUS.md.
+[workspace]
+resolver = "2"
+members = [
+    # builder-core
+    "crates/paddock-api",
+    "crates/paddock-check",
+    "crates/paddock-cli",
+    "crates/paddock-core",
+    "crates/paddock-init",
+    "crates/paddock-isolation-ns",
+    "crates/paddock-spec",
+    # builder-platform
+    "crates/paddock-addons",
+    "crates/paddock-isolation-gvisor",
+    "crates/paddock-isolation-microvm",
+    "crates/paddock-network",
+    "crates/paddock-observers",
+    "crates/paddock-spec-export",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# New dependencies need a row in docs/STATUS.md -> Decisions (ARCH-1).
+[workspace.dependencies]
+libc = "0.2"
+rusqlite = "0.32"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

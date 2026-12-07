@@ -1,0 +1,10 @@
+[package]
+name = "paddock-init"
+description = "Tiny init that runs as PID 1 inside a box"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc.workspace = true
+paddock-isolation-ns = { path = "../paddock-isolation-ns" }

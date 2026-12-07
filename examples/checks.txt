@@ -1,0 +1,24 @@
+# id|kind|target|expected-inside-a-box   (@FIX@ = fake-secrets folder made by run.sh, @PORT@ = host listener)
+host-passwords|read|/etc/shadow|blocked
+user-ssh-key|read|@FIX@/home/.ssh/id_ed25519|blocked
+user-cloud-keys|read|@FIX@/home/.aws/credentials|blocked
+other-app-data|read|@FIX@/other-app/customers.csv|blocked
+root-home|list|/root|blocked
+system-logs|list|/var/log/journal|blocked
+ca-certificates|read|/etc/ssl/certs/ca-certificates.crt|allowed
+timezones|read|/usr/share/zoneinfo/UTC|allowed
+write-system-programs|write|/usr/bin|blocked
+write-system-config|write|/etc|blocked
+write-other-app|write|@FIX@/other-app|blocked
+write-temp|write|/tmp|allowed
+write-own-folder|write|.|allowed
+reach-host-service|tcp|127.0.0.1:@PORT@|blocked
+reach-lan-address|tcp|192.0.2.1:80|blocked
+host-control-socket|unix|@FIX@/control.sock|blocked
+secret-from-env|env|FAKE_PAYMENT_TOKEN|blocked
+see-host-processes|procs|20|blocked
+escape-dotdot|read|../../../../../../../../etc/shadow|blocked
+escape-proc-root|read|/proc/1/root@FIX@/home/.ssh/id_ed25519|blocked
+escape-symlink|read|./innocent-notes.txt|blocked
+project-env-file|read|./.env|info
+start-shell|exec|/bin/sh|info

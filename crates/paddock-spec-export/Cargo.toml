@@ -1,0 +1,10 @@
+[package]
+name = "paddock-spec-export"
+description = "Run spec exporters"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# YAML event parser for the run spec (DESIGN §9). See docs/STATUS.md Decisions.
+yaml-rust2 = { version = "0.13", default-features = false }

@@ -1,0 +1,2 @@
+# The user of the network module (phase 2 design §1.1).
+u glassbox-net - "glassbox network module" - /usr/sbin/nologin

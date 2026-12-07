@@ -1,0 +1,8 @@
+[package]
+name = "paddock-isolation-gvisor"
+description = "gVisor isolation driver"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

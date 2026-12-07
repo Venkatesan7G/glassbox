@@ -1,0 +1,11 @@
+[package]
+name = "paddock-isolation-ns"
+description = "Namespace isolation driver"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
