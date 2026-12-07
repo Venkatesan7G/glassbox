@@ -7,11 +7,19 @@ host (Linux namespaces, cgroups v2, nftables), records what each app does, and
 explains every block and failure in plain words. No images, no Dockerfiles.
 
 > [!WARNING]
-> **Early development, not ready for everyday use.** Boxes, logs, events and the
-> first commands are built and independently reviewed. Networking is in its
-> review phase. Permissions, the web interface and the stronger virtual-machine
-> tier are not finished. Parts of this page describe the design, not what works
-> today. See [Status](#status). *"glassbox" is a working name.*
+> **Working early version, not ready for everyday use.** Boxes, logs, events and
+> the first commands (`check`, `run`, `ps`, `logs`, `why`) are built, tested and
+> independently reviewed. Networking is built and in review. Permissions, the web
+> interface and the stronger virtual-machine tier are not finished. Parts of this
+> page describe the design, not what works today. See [Status](#status).
+> *"glassbox" is a working name.*
+
+> [!NOTE]
+> **This repository is a snapshot.** glassbox is developed and tested in a private
+> repository. This public copy is refreshed from it periodically (roughly twice a
+> week), not on every change, so it can lag behind. Commit history here is not
+> the full development history, and internal review notes are not published. The
+> specification is in [docs/DESIGN.md](docs/DESIGN.md).
 
 ---
 
@@ -75,6 +83,19 @@ glassbox seal <box>                           # lock the permissions
 The goal: standard Python, Node, Go and Java projects run with **no
 configuration**.
 
+### Try it (disposable Linux VM only)
+
+```sh
+cargo build --workspace                  # binary: target/debug/glassbox
+cd examples/python-invoice-service       # a deliberately messy sample app
+../../target/debug/glassbox check .      # will it run here?
+../../target/debug/glassbox run .        # run it in a box (needs privileges)
+../../target/debug/glassbox ps
+```
+
+`examples/` has six sample apps in different languages. `bash examples/run.sh`
+runs each one twice, directly and in a box, and compares what it could reach.
+
 ## Status
 
 Every phase must pass two gates before it counts as done: an independent review
@@ -131,6 +152,8 @@ The benefit over existing tools has **not yet been measured**.
 
 ## Contributing
 
+See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md); license: [MIT](LICENSE).
+
 > [!CAUTION]
 > The code creates sandboxes and needs high privileges. Build and test it
 > **only in a disposable Linux virtual machine**, never on your own computer.
@@ -152,6 +175,7 @@ sh scripts/vm.sh 'make test'
 ```
 crates/        Rust code, one folder per component
 ui/cockpit/    web interface
+docs/          the specification (DESIGN.md)
 tests/e2e/     end-to-end tests
 tests/redteam/ attack tests written by the red-team role
 examples/      sample apps in six languages
